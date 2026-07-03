@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoParts | فروشگاه لوازم یدکی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="AutoParts Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="نام محصول یا برند را بنویسید...">
+                <button type="submit">🔍</button>
+            </div>
+
+            <div class="header-left-actions">
+                <div class="user-actions">
+                    <div class="action-item login" id="openAuthModal">
+                        👤 ورود | ثبت‌نام
+                    </div>
+                    <div class="divider"></div>
+                    <a href="cart.html" class="action-item cart" id="cartBtn">
+                         <span class="cart-count" id="cartCount">۰</span> 🛒
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<main>
+
+<section class="hero-section">
+    <div class="hero-banner" id="hero-slider">
+        <img src="images/bannercar.png" class="slide active">
+        <img src="images/5.png" class="slide">
+        <img src="images/6.png" class="slide">
+
+        <div class="hero-text">
+        </div>
+    </div>
+</section>
+
+<section class="car-brands">
+    <div class="brand-grid">
+        <div class="brand-card">
+            <img src="images/saipa.png" alt="سایپا">
+            <p>سایپا</p>
+        </div>
+        <div class="brand-card">
+            <img src="images/ikco.png" alt="ایران خودرو">
+            <p>ایران خودرو</p>
+        </div>
+        <div class="brand-card">
+            <img src="images/peugeot.png" alt="پژو">
+            <p>پژو</p>
+        </div>
+        <div class="brand-card">
+            <img src="images/kia.jpg" alt="کیا">
+            <p>کیا</p>
+        </div>
+        <div class="brand-card">
+            <img src="images/hyunda.jfif" alt="هیوندای">
+            <p>هیوندای</p>
+        </div>
+        <a href="select-car.html" style="text-decoration: none; color: inherit;">
+            <div class="brand-card"> 
+                <img src="images/22.png" alt="انتخاب خودرو" class="select-car-icon">
+                <p> انتخاب خودرو > </p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<section class="discount-section">
+    <div class="discount-header">
+        <div class="discount-title">
+            <h2>🎉 تخفیف‌سواران</h2>
+            <p>تا ۱۵٪ تخفیف برای محصولات منتخب</p>
+        </div>
+        <div class="slider-buttons">
+            <button id="discount-prev">&#10094;</button>
+            <button id="discount-next">&#10095;</button>
+        </div>
+    </div>
+    <div class="product-slider" id="discount-slider">
+        <a href="product-detail.html" style="text-decoration: none; color: inherit;">
+    <a href="product-detail.html?id=pioneer-mvh-325bt" class="product-card-link">
+    <div class="product-card" data-id="pioneer-mvh-325bt" data-title="ضبط خودرو پایونیر مدل MVH-325BT" data-price="1650000" data-image="images/product1.png">
+        <img src="images/product1.png" alt="ضبط خودرو پایونیر مدل MVH-325BT">
+        <h3>ضبط خودرو پایونیر مدل MVH-325BT</h3>
+        <div class="price-box">
+            <span class="old-price">۲,۰۰۰,۰۰۰ تومان</span>
+            <span class="price">۱,۶۵۰,۰۰۰ تومان</span>
+        </div>
+        <span class="tag red">۵٪ تخفیف</span>
+        <button class="add-to-cart">🛒 افزودن به سبد</button>
+    </div>
+</a>
+
+
+        <div class="product-card" data-id="kvir-tire-13-kb12" data-title="لاستیک کویر سایز ۱۳ گل KB12" data-price="4350000" data-image="images/product2.png">
+            <img src="images/product2.png" alt="محصول 2">
+            <h3>لاستیک کویر سایز ۱۳ گل KB12</h3>
+            <div class="price-box">
+                <span class="old-price">۴,۶۰۰,۰۰۰ تومان</span>
+                <span class="price">۴,۳۵۰,۰۰۰ تومان</span>
+            </div>
+            <span class="tag red">۵٪ تخفیف</span>
+            <button class="add-to-cart">🛒 افزودن به سبد</button>
+        </div>
+        <div class="product-card" data-id="sony-dsx-a110u" data-title="ضبط سونی مدل DSX-A110U" data-price="12300000" data-image="images/product3.png">
+            <img src="images/product3.png" alt="محصول 3">
+            <h3>ضبط سونی مدل DSX-A110U</h3>
+            <div class="price-box">
+                <span class="old-price">۱۳,۵۰۰,۰۰۰ تومان</span>
+                <span class="price">۱۲,۳۰۰,۰۰۰ تومان</span>
+            </div>
+            <span class="tag red">۱۰٪ تخفیف</span>
+            <button class="add-to-cart">🛒 افزودن به سبد</button>
+        </div>
+        <div class="product-card" data-id="parsian-pride-bumper" data-title="پوسته سپر جلو پراید 131 پارسیان" data-price="2500000" data-image="images/product4.png">
+            <img src="images/product4.png" alt="محصول 4">
+            <h3>پوسته سپر جلو پراید 131 پارسیان</h3>
+            <div class="price-box">
+                <span class="old-price">۲,۸۰۰,۰۰۰ تومان</span>
+                <span class="price">۲,۵۰۰,۰۰۰ تومان</span>
+            </div>
+            <span class="tag red">۷٪ تخفیف</span>
+            <button class="add-to-cart">🛒 افزودن به سبد</button>
+        </div>
+        <div class="product-card" data-id="tekpro-m10-h1" data-title="لامپ هدلایت تک پرو m10 pro پایه h1 دو عددی" data-price="4360000" data-image="images/product5.png">
+            <img src="images/product5.png" alt="محصول 2">
+            <h3>لامپ هدلایت تک پرو m10 pro پایه h1 دو عددی</h3>
+            <div class="price-box">
+                <span class="old-price">۴,۶۰۰,۰۰۰ تومان</span>
+                <span class="price">۴,۳۶۰,۰۰۰ تومان</span>
+            </div>
+            <span class="tag red">۵٪ تخفیف</span>
+            <button class="add-to-cart">🛒 افزودن به سبد</button>
+        </div>
+        <div class="product-card" data-id="pioneer-deh-5250bt" data-title="ضبط خودرو پایونیر مدل DEH-5250BT" data-price="2200000" data-image="images/product6.png">
+            <img src="images/product6.png" alt="محصول 2">
+            <h3>ضبط خودرو پایونیر مدل DEH-5250BT</h3>
+            <div class="price-box">
+                <span class="old-price">۲,۶۰۰,۰۰۰ تومان</span>
+                <span class="price">۲,۲۰۰,۰۰۰ تومان</span>
+            </div>
+            <span class="tag red">۵٪ تخفیف</span>
+            <button class="add-to-cart">🛒 افزودن به سبد</button>
+        </div>
+    </div>
+</section>
+
+<section class="scroll-products-section">
+    <div class="section-header">
+        <h2>محصولات پیشنهادی</h2>
+        <a href="#" class="view-all-link">مشاهده همه</a>
+    </div>
+    <div class="scroll-products-container">
+        <div class="product-card" data-id="tibacoil-control-auto" data-title="مجموعه كنترل بخاری تیبا سایپا یدک با HVAC اتوماتیک" data-price="450000" data-image="images/product7.png">
+            <img src="images/product7.png" alt="محصول ۱">
+            <h3 class="product-title">مجموعه كنترل بخاری تیبا سایپا یدک با HVAC اتوماتیک</h3>
+            <div class="product-price-row">
+                <span class="product-price">450,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+        <div class="product-card" data-id="peugeot-pars-ziemens" data-title="مجموعه دریچه گاز پژو پارس سایپا یدک (زیمنس) برقی" data-price="180000" data-image="images/product8.png">
+            <img src="images/product8.png" alt="محصول ۲">
+            <h3 class="product-title">مجموعه دریچه گاز پژو پارس سایپا یدک (زیمنس) برقی</h3>
+            <div class="product-price-row">
+                <span class="product-price">180,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+        <div class="product-card" data-id="savina-rotary-switch" data-title="سوییچ چرخشی ساینا سایپا یدک سوكت برق و بوق بزرگ" data-price="720000" data-image="images/product9.png">
+            <img src="images/product9.png" alt="محصول ۳">
+            <h3 class="product-title">سوییچ چرخشی ساینا سایپا یدک سوكت برق و بوق بزرگ</h3>
+            <div class="product-price-row">
+                <span class="product-price">980,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+         <div class="product-card" data-id="savina-rotary-switch" data-title="باتری 60 آمپر واریان صبا باتری L2" data-price="720000" data-image="images/product9.png">
+            <img src="images/product11.jpg" alt="محصول ۳">
+            <h3 class="product-title"> باتری 60 آمپر واریان صبا باتری L2 </h3>
+            <div class="product-price-row">
+                <span class="product-price">14,123,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+
+        <div class="product-card" data-id="quik-reverse-gear" data-title=" دنده عقب کوییک سایپا یدک دوبل برنجی كشویی جنس " data-price="250000" data-image="images/product10.png">
+            <img src="images/product10.png" alt="محصول ۴">
+            <h3 class="product-title"> دنده عقب کوییک سایپا یدک دوبل برنجی كشویی جنس </h3>
+            <div class="product-price-row">
+                <span class="product-price">250,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+               <div class="product-card" data-id="quik-reverse-gear" data-title=" دیسک و صفحه پراید شرکتی سایپا یدک با بلبرینگ" data-price="250000" data-image="images/product10.png">
+            <img src="images/product12.jpg" alt="محصول ۴">
+            <h3 class="product-title">دیسک و صفحه پراید شرکتی سایپا یدک با بلبرینگ </h3>
+            <div class="product-price-row">
+                <span class="product-price">7,135,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+
+               <div class="product-card" data-id="quik-reverse-gear" data-title="پکیج محافظ خودرو دوربین ثبت وقایع کلارو مدل CL-52 با دزدگیر تصویری " data-price="250000" data-image="images/product10.png">
+            <img src="images/product13.jpg" alt="محصول ۴">
+            <h3 class="product-title"> پکیج محافظ خودرو دوربین ثبت وقایع کلارو مدل CL-52 با دزدگیر تصویری  </h3>
+            <div class="product-price-row">
+                <span class="product-price">5,498,000 تومان</span>
+            </div>
+            <button class="add-to-cart">افزودن به سبد</button>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<div class="auth-modal" id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100000; justify-content: center; align-items: center; direction: rtl;">
+    <div class="auth-modal-content" style="background: #ffffff; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-family: sans-serif; box-sizing: border-box; margin: auto;">
+        
+        <span class="close-auth-modal" id="closeAuthModal" style="position: absolute; left: 15px; top: 15px; font-size: 24px; cursor: pointer; color: #aaa; transition: 0.3s;">&times;</span>
+
+        <div id="registerSection">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ثبت‌نام در AutoParts</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">برای شروع، شماره موبایل خود را وارد کنید</p>
+            <input type="tel" id="regMobile" name="regMobileInput" placeholder="شماره موبایل (مثلا 0912...)" maxlength="11" autocomplete="off" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: center; font-size: 16px; outline: none; margin-bottom: 10px;">
+            <p id="mobileError" style="color:red; font-size:12px; margin-top:6px; display:none;">شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود</p>
+            <button class="auth-btn" id="regContinueBtn" disabled style="width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px;">تایید</button>
+            <p class="auth-switch" style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #555;">
+                قبلاً ثبت‌نام کرده‌اید؟ 
+                <a href="#" id="switchToLogin" style="color: #3498db; text-decoration: none; font-weight: bold;">وارد شوید</a>
+            </p>
+        </div>
+
+        <div id="loginSection" style="display: none;">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ورود به حساب</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">نام کاربری و رمز عبور خود را وارد کنید</p>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="text" id="loginUsername" placeholder="نام کاربری (فقط انگلیسی)" 
+       style="direction: ltr; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: right; font-size: 14px;">
+
+                <div id="usernameFeedback" style="font-size: 11px; margin-top: 4px; height: 18px; direction: rtl; transition: 0.3s; font-weight: bold;"></div>
+            </div>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="password" id="loginPassword" placeholder="رمز عبور"
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+                <div id="strengthContainer" style="display:none; margin-top:8px; text-align:right;">
+                    <div style="background: #eee; height: 6px; border-radius: 10px; overflow: hidden; margin-bottom: 5px;">
+                        <div id="strengthBar" style="width: 0%; height: 100%; transition: 0.4s all ease;"></div>
+                    </div>
+                    <small id="strengthText" style="font-size: 12px; font-weight: bold;"></small>
+                    <div id="passwordHints" style="font-size: 10px; color: #7f8c8d; margin-top: 4px; line-height: 1.4;"></div>
+                </div>
+            </div>
+
+            <button id="loginBtn" style="width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">
+                ورود به حساب
+            </button>
+        </div>
+
+        <div id="successPanel" style="display: none; text-align: center; padding: 20px;">
+            <h2 id="successTitle" style="color: #27ae60; margin-bottom: 10px;">موفقیت‌آمیز بود!</h2>
+            <p id="successDesc" style="color: #555; margin-bottom: 20px;">عملیات با موفقیت انجام شد.</p>
+            <button id="closeSuccessBtn" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">بستن</button>
+        </div>
+    </div>
+</div>
+
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="images/logooo.png" alt="AutoParts" class="footer-logo">
+                <p class="footer-desc">
+                    اتوپارتس، مرجع تخصصی خرید لوازم یدکی خودرو با کیفیت بالا، قیمت مناسب و ارسال سریع.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3>لینک‌های مهم</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="about.html">درباره ما</a></li>
+                    <li><a href="contact.html">تماس با ما</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© تمامی حقوق برای AutoParts محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

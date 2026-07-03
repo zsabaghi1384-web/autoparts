@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات محصول | AutoParts</title>
+    <link class="style-link" rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="AutoParts Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="نام محصول یا برند را بنویسید...">
+                <button type="submit">🔍</button>
+            </div>
+
+            <div class="header-left-actions">
+                <div class="user-actions">
+                    <div class="action-item login" id="openAuthModal">
+                        👤 ورود | ثبت‌نام
+                    </div>
+                    <div class="divider"></div>
+                    <a href="cart.html" class="action-item cart" id="cartBtn">
+                         <span class="cart-count" id="cartCount">۰</span> 🛒
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="product-page">
+    <div class="product-main-card">
+        <div class="product-details-content">
+            <nav class="breadcrumb-nav">
+                <a href="index.html">AutoParts</a> / 
+                <a href="#">Car Maintenance</a> / 
+                <span>Cleaning Supplies</span>
+            </nav>
+
+            <div class="product-top-row">
+                <div class="product-titles">
+                    <h1 class="product-title-fa">اسپری پاک کننده لکه روغن گتسان مدل GETSUN OIL STAIN</h1>
+                    <h2 class="product-title-en">OIL STAIN INSULATING GETSUN MODEL SPRAY</h2>
+                    
+                    <div class="product-specs-container">
+                        <h3 class="specs-title">مشخصات فنی</h3>
+                        <div class="specs-wrapper">
+                            <div class="spec-card">
+                                <span class="spec-label">برند</span>
+                                <span class="spec-value">Getsun</span>
+                            </div>
+                            <div class="spec-card">
+                                <span class="spec-label">کشور سازنده</span>
+                                <span class="spec-value">چین</span>
+                            </div>
+                            <div class="spec-card">
+                                <span class="spec-label">شرکت سازنده</span>
+                                <span class="spec-value">GETSUN</span>
+                            </div>
+                            <div class="spec-card">
+                                <span class="spec-label">شماره فنی</span>
+                                <span class="spec-value">G-1138</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-visuals">
+                    <div class="main-image-wrapper">
+                        <img src="img/product-main.png" id="current-img" alt="Product">
+                    </div>
+                    <div class="product-thumbnails">
+                        <img src="img/p1.png" class="thumb-img active" onclick="changeImage(this)">
+                        <img src="img/p2.png" class="thumb-img" onclick="changeImage(this)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-indicators">
+                <div class="trust-item">۷ روز ضمانت بازگشت کالا</div>
+                <div class="trust-item">تضمین اصالت کالا</div>
+                <div class="trust-item">پشتیبانی ۲۴ ساعته</div>
+                <div class="trust-item">ارسال سریع به سراسر ایران</div>
+            </div>
+        </div>
+
+        <aside class="product-sidebar">
+            <div class="pricing-box">
+                <div class="discount-row">
+                    <span class="discount-tag">۵٪</span>
+                    <del class="price-before">۵۷۰,۰۰۰</del>
+                </div>
+                <div class="price-after">
+                    <span class="price-num">۵۴۰,۰۰۰</span>
+                    <span class="currency">تومان</span>
+                </div>
+                <button class="add-to-cart-big">افزودن به سبد خرید</button>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<div class="auth-modal" id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100000; justify-content: center; align-items: center; direction: rtl;">
+    <div class="auth-modal-content" style="background: #ffffff; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-family: sans-serif; box-sizing: border-box; margin: auto;">
+        
+        <span class="close-auth-modal" id="closeAuthModal" style="position: absolute; left: 15px; top: 15px; font-size: 24px; cursor: pointer; color: #aaa; transition: 0.3s;">&times;</span>
+
+        <div id="registerSection">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ثبت‌نام در AutoParts</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">برای شروع، شماره موبایل خود را وارد کنید</p>
+            <input type="tel" id="regMobile" name="regMobileInput" placeholder="شماره موبایل (مثلا 0912...)" maxlength="11" autocomplete="off" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: center; font-size: 16px; outline: none; margin-bottom: 10px;">
+            <p id="mobileError" style="color:red; font-size:12px; margin-top:6px; display:none;">شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود</p>
+            <button class="auth-btn" id="regContinueBtn" disabled style="width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px;">تایید</button>
+            <p class="auth-switch" style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #555;">
+                قبلاً ثبت‌نام کرده‌اید؟ 
+                <a href="#" id="switchToLogin" style="color: #3498db; text-decoration: none; font-weight: bold;">وارد شوید</a>
+            </p>
+        </div>
+
+        <div id="loginSection" style="display: none;">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ورود به حساب</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">نام کاربری و رمز عبور خود را وارد کنید</p>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="text" id="loginUsername" placeholder="نام کاربری (فقط انگلیسی)" 
+       style="direction: ltr; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: right; font-size: 14px;">
+
+                <div id="usernameFeedback" style="font-size: 11px; margin-top: 4px; height: 18px; direction: rtl; transition: 0.3s; font-weight: bold;"></div>
+            </div>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="password" id="loginPassword" placeholder="رمز عبور"
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+                <div id="strengthContainer" style="display:none; margin-top:8px; text-align:right;">
+                    <div style="background: #eee; height: 6px; border-radius: 10px; overflow: hidden; margin-bottom: 5px;">
+                        <div id="strengthBar" style="width: 0%; height: 100%; transition: 0.4s all ease;"></div>
+                    </div>
+                    <small id="strengthText" style="font-size: 12px; font-weight: bold;"></small>
+                    <div id="passwordHints" style="font-size: 10px; color: #7f8c8d; margin-top: 4px; line-height: 1.4;"></div>
+                </div>
+            </div>
+
+            <button id="loginBtn" style="width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">
+                ورود به حساب
+            </button>
+        </div>
+
+        <div id="successPanel" style="display: none; text-align: center; padding: 20px;">
+            <h2 id="successTitle" style="color: #27ae60; margin-bottom: 10px;">موفقیت‌آمیز بود!</h2>
+            <p id="successDesc" style="color: #555; margin-bottom: 20px;">عملیات با موفقیت انجام شد.</p>
+            <button id="closeSuccessBtn" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">بستن</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="images/logooo.png" alt="AutoParts" class="footer-logo">
+                <p class="footer-desc">
+                    اتوپارتس، مرجع تخصصی خرید لوازم یدکی خودرو با کیفیت بالا، قیمت مناسب و ارسال سریع.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3>لینک‌های مهم</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="#">درباره ما</a></li>
+                    <li><a href="#">تماس با ما</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© تمامی حقوق برای AutoParts محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

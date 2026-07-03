@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید شما | AutoParts</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        .cart-page {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .cart-item-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .remove-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+
+        .cart-summary {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .checkout-btn {
+            background: #27ae60;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="header-container">
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="AutoParts Logo">
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="نام محصول یا برند را بنویسید...">
+                <button type="submit">🔍</button>
+            </div>
+
+            <div class="header-left-actions">
+                <div class="user-actions">
+                    <div class="action-item login" id="openAuthModal">
+                        👤 ورود | ثبت‌نام
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <a href="cart.html" class="action-item cart" id="cartBtn">
+                        <span class="cart-count" id="cartCount">۰</span> 🛒
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<div class="cart-page">
+
+    <h1>🛒  سبد خرید</h1>
+
+    <div id="cart-items">
+        <p style="text-align:center;">در حال بارگذاری سبد خرید...</p>
+    </div>
+
+    <div id="cart-summary-section" class="cart-summary">
+        <p>مجموع قیمت: <span id="cart-total">0</span> تومان</p>
+
+        <button class="checkout-btn">
+            تکمیل خرید و پرداخت
+        </button>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="index.html" style="text-decoration: none; color: #3498db;">
+            ← ادامه خرید
+        </a>
+    </div>
+
+</div>
+
+<div class="auth-modal" id="authModal">
+
+    <div class="auth-modal-content">
+
+        <span class="close-auth-modal" id="closeAuthModal">
+            &times;
+        </span>
+
+        <div id="registerSection">
+
+            <h2>ثبت‌نام در AutoParts</h2>
+
+            <p>
+                برای شروع، شماره موبایل خود را وارد کنید
+            </p>
+
+            <input
+                type="tel"
+                id="regMobile"
+                name="regMobileInput"
+                placeholder="شماره موبایل (مثلا 0912...)"
+                maxlength="11"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                value=""
+            >
+
+            <p
+                id="mobileError"
+                style="color:red;font-size:12px;margin-top:6px;display:none;"
+            >
+                شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود
+            </p>
+
+            <button class="auth-btn" id="regContinueBtn" disabled>
+                تایید
+            </button>
+
+            <p class="auth-switch">
+                قبلاً ثبت‌نام کرده‌اید؟
+                <a href="#" id="switchToLogin">وارد شوید</a>
+            </p>
+
+        </div>
+
+        <div id="loginSection" style="display: none;">
+
+            <h2>ورود به حساب</h2>
+
+            <p>
+                نام کاربری و رمز عبور خود را وارد کنید
+            </p>
+
+            <div class="input-group" style="margin-bottom: 15px;">
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="نام کاربری (فقط انگلیسی)"
+                    style="direction: ltr; width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; text-align: right;"
+                >
+
+                <div
+                    id="usernameFeedback"
+                    style="font-size: 11px; margin-top: 4px; height: 18px; direction: rtl; transition: 0.3s; font-weight: bold;"
+                ></div>
+
+            </div>
+
+            <div class="input-group" style="margin-bottom: 15px;">
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="رمز عبور"
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"
+                >
+
+                <div
+                    id="strengthContainer"
+                    style="display:none; margin-top:8px; text-align:right;"
+                >
+
+                    <div style="background: #eee; height: 6px; border-radius: 10px; overflow: hidden; margin-bottom: 5px;">
+
+                        <div
+                            id="strengthBar"
+                            style="width: 0%; height: 100%; transition: 0.4s all ease;"
+                        ></div>
+
+                    </div>
+
+                    <small
+                        id="strengthText"
+                        style="font-size: 12px; font-weight: bold;"
+                    ></small>
+
+                    <div
+                        id="passwordHints"
+                        style="font-size: 10px; color: #7f8c8d; margin-top: 4px; line-height: 1.4;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <button
+                id="loginBtn"
+                style="width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;"
+            >
+                ورود به حساب
+            </button>
+
+        </div>
+
+        <div
+            id="successPanel"
+            style="display: none; text-align: center; padding: 20px;"
+        >
+
+            <h2 id="successTitle">
+                موفقیت‌آمیز بود!
+            </h2>
+
+            <p id="successDesc">
+                عملیات با موفقیت انجام شد.
+            </p>
+
+            <button
+                id="closeSuccessBtn"
+                style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;"
+            >
+                بستن
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

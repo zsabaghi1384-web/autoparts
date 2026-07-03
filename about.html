@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoParts | درباره ما</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* استایل‌های اختصاصی صفحه درباره ما */
+        .about-container {
+            max-width: 1200px;
+            margin: 50px auto; /* فاصله از هدر و بین بخش‌ها */
+            padding: 0 20px;
+            font-family: 'IRANSans', sans-serif; /* فرض می‌کنیم فونت مناسب فارسی نصب شده */
+        }
+
+        .about-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            gap: 30px; /* فاصله بین متن و تصویر */
+        }
+
+        .about-text-side {
+            flex-basis: 50%; /* 50% عرض برای متن */
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p strong {
+            color: #28a745; /* رنگ سبز برای تاکید */
+        }
+
+        .about-image-side {
+            flex-basis: 50%; /* 50% عرض برای تصویر */
+            text-align: center;
+        }
+
+        .about-image-side img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px; /* گوشه‌های گرد برای تصویر */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* سایه ملایم */
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* چیدمان شبکه‌ای */
+            gap: 30px; /* فاصله بین آیتم‌های گرید */
+        }
+
+        .feature-box {
+            background-color: #f8f9fa; /* پس‌زمینه روشن */
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px); /* افکت هاور */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-box h3 {
+            font-size: 1.4rem;
+            color: #343a40; /* رنگ تیره برای عنوان */
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .feature-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #6c757d; /* رنگ خاکستری برای متن */
+        }
+
+        /* استایل‌های واکنش‌گرا برای صفحه درباره ما */
+        @media (max-width: 768px) {
+            .about-hero {
+                flex-direction: column; /* چیدمان ستونی در موبایل */
+                text-align: center;
+            }
+
+            .about-text-side,
+            .about-image-side {
+                flex-basis: 100%;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-image-side img {
+                margin-top: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr; /* تک ستونی در موبایل */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="AutoParts Logo">
+                </a>
+            </div>
+
+            <!-- نوار جستجو در صفحه درباره ما هم فعال است -->
+            <div class="search-bar">
+                <input type="text" placeholder="نام محصول یا برند را بنویسید...">
+                <button type="submit">🔍</button>
+            </div>
+
+            <div class="header-left-actions">
+                <div class="user-actions">
+                    <div class="action-item login" id="openAuthModal">
+                        👤 ورود | ثبت‌نام
+                    </div>
+                    <div class="divider"></div>
+                    <!-- شمارنده سبد خرید در این صفحه غیرفعال است -->
+                    <a href="cart.html" class="action-item cart" id="cartBtn">
+                         <span class="cart-count" id="cartCount" style="display: none;">۰</span> 🛒
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<main class="about-container">
+
+    <section class="about-hero">
+        <div class="about-text-side">
+            <h1>درباره اتوپارتس</h1>
+            <p>
+                مجموعه <strong>AutoParts</strong> با هدف تسهیل در دسترسی به قطعات یدکی خودروهای داخلی و وارداتی فعالیت خود را آغاز کرده است. ما در این مسیر، کیفیت و اصالت کالا را خط قرمز خود خود قرار داده‌ایم. به عنوان یک تیم متخصص در حوزه نرم‌افزار و خودرو، بر آن شدیم تا با حذف واسطه‌ها، تجربه‌ای نوین از خرید آنلاین لوازم یدکی را برای شما رقم بزنیم.
+            </p>
+            <p>
+                ماموریت ما این است که هر راننده و تعمیرکاری بتواند در کمترین زمان ممکن، دقیق‌ترین قطعه مورد نظر خود را با تضمین قیمت و کیفیت تهیه کند.
+            </p>
+        </div>
+        <div class="about-image-side">
+            <!-- استفاده از تصویر اختصاصی about.png -->
+            <img src="images/about.png" alt="تیم اتوپارتس">
+        </div>
+    </section>
+
+    <section class="features-grid">
+        <div class="feature-box">
+            <h3>💎 اصالت کالا</h3>
+            <p>تمامی قطعات ارائه شده در اتوپارتس دارای هولوگرام و ضمانت اصالت هستند.</p>
+        </div>
+        <div class="feature-box">
+            <h3>🚚 ارسال سریع</h3>
+            <p>با سیستم توزیع هوشمند، قطعات را در کوتاه‌ترین زمان ممکن به دستتان می‌رسانیم.</p>
+        </div>
+        <div class="feature-box">
+            <h3>🛠 پشتیبانی فنی</h3>
+            <p>کارشناسان ما آماده ارائه مشاوره تخصصی قبل از خرید به شما عزیزان هستند.</p>
+        </div>
+        <div class="feature-box">
+            <h3>💰 قیمت رقابتی</h3>
+            <p>خرید مستقیم از تامین‌کنندگان اصلی به معنای پایین‌ترین قیمت برای مصرف‌کننده است.</p>
+        </div>
+    </section>
+
+</main>
+
+<div class="auth-modal" id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100000; justify-content: center; align-items: center; direction: rtl;">
+    <div class="auth-modal-content" style="background: #ffffff; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-family: sans-serif; box-sizing: border-box; margin: auto;">
+        
+        <span class="close-auth-modal" id="closeAuthModal" style="position: absolute; left: 15px; top: 15px; font-size: 24px; cursor: pointer; color: #aaa; transition: 0.3s;">&times;</span>
+
+        <div id="registerSection">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ثبت‌نام در AutoParts</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">برای شروع، شماره موبایل خود را وارد کنید</p>
+            <input type="tel" id="regMobile" name="regMobileInput" placeholder="شماره موبایل (مثلا 0912...)" maxlength="11" autocomplete="off" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: center; font-size: 16px; outline: none; margin-bottom: 10px;">
+            <p id="mobileError" style="color:red; font-size:12px; margin-top:6px; display:none;">شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود</p>
+            <button class="auth-btn" id="regContinueBtn" disabled style="width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px;">تایید</button>
+            <p class="auth-switch" style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #555;">
+                قبلاً ثبت‌نام کرده‌اید؟ 
+                <a href="#" id="switchToLogin" style="color: #3498db; text-decoration: none; font-weight: bold;">وارد شوید</a>
+            </p>
+        </div>
+
+        <div id="loginSection" style="display: none;">
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px; color: #333;">ورود به حساب</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">نام کاربری و رمز عبور خود را وارد کنید</p>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="text" id="loginUsername" placeholder="نام کاربری (فقط انگلیسی)" 
+       style="direction: ltr; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; text-align: right; font-size: 14px;">
+
+                <div id="usernameFeedback" style="font-size: 11px; margin-top: 4px; height: 18px; direction: rtl; transition: 0.3s; font-weight: bold;"></div>
+            </div>
+            
+            <div class="input-group" style="margin-bottom: 15px;">
+                <input type="password" id="loginPassword" placeholder="رمز عبور"
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+                <div id="strengthContainer" style="display:none; margin-top:8px; text-align:right;">
+                    <div style="background: #eee; height: 6px; border-radius: 10px; overflow: hidden; margin-bottom: 5px;">
+                        <div id="strengthBar" style="width: 0%; height: 100%; transition: 0.4s all ease;"></div>
+                    </div>
+                    <small id="strengthText" style="font-size: 12px; font-weight: bold;"></small>
+                    <div id="passwordHints" style="font-size: 10px; color: #7f8c8d; margin-top: 4px; line-height: 1.4;"></div>
+                </div>
+            </div>
+
+            <button id="loginBtn" style="width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">
+                ورود به حساب
+            </button>
+        </div>
+
+        <div id="successPanel" style="display: none; text-align: center; padding: 20px;">
+            <h2 id="successTitle" style="color: #27ae60; margin-bottom: 10px;">موفقیت‌آمیز بود!</h2>
+            <p id="successDesc" style="color: #555; margin-bottom: 20px;">عملیات با موفقیت انجام شد.</p>
+            <button id="closeSuccessBtn" style="background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">بستن</button>
+        </div>
+    </div>
+</div>
+
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="images/logooo.png" alt="AutoParts" class="footer-logo">
+                <p class="footer-desc">
+                    اتوپارتس، مرجع تخصصی خرید لوازم یدکی خودرو با کیفیت بالا، قیمت مناسب و ارسال سریع.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3>لینک‌های مهم</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="about.html">درباره ما</a></li>
+                    <li><a href="contact.html">تماس با ما</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© ۱۴۰۵ تمامی حقوق برای AutoParts محفوظ است.</p>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
